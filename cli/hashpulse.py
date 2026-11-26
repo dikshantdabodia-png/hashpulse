@@ -57,8 +57,10 @@ STRENGTH_LABELS = [
 
 def format_crack_time(seconds: float) -> str:
     """Convert crack time in seconds to human-readable units."""
-    if not math.isfinite(seconds) or seconds < 0:
+    if math.isnan(seconds) or seconds < 0:
         return "INSTANT (<1s)"
+    if math.isinf(seconds):
+        return "> 10^12 centuries"
     if seconds < 1:
         return "INSTANT (<1 sec)"
     if seconds < 60:
@@ -222,7 +224,8 @@ def run_audit(password: str, offline: bool = False, wordlist: Optional[str] = No
         local_wordlist_hit, local_wordlist_msg = scan_local_wordlist(password, wordlist)
 
     # 5. Crack Times (Attacker averages 50% search space)
-    target_guesses = guesses * 0.5
+    # zxcvbn returns Decimal for guesses; convert to float so multiplication/division work cleanly.
+    target_guesses = float(guesses) * 0.5
     if hibp_breached or local_wordlist_hit:
         t_online = "INSTANT (In Wordlists)"
         t_slow = "INSTANT (In Wordlists)"
