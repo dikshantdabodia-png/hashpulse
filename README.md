@@ -61,7 +61,7 @@ The CLI tool is located in `/cli` and works with zero setup (falls back to Pytho
 
 ### 1. Installation
 ```bash
-git clone https://github.com/<your-username>/HashPulse.git
+git clone https://github.com/dikshantdabodia-png/HashPulse.git
 cd HashPulse/cli
 pip install -r requirements.txt
 ```
