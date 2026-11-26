@@ -59,14 +59,20 @@ HASHPULSE/
 
 The CLI tool is located in `/cli` and works with zero setup (falls back to Python's standard library if optional packages are not installed).
 
-### 1. Installation
+### 1. Activate Virtual Environment
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+### 2. Installation
 ```bash
 git clone https://github.com/dikshantdabodia-png/HashPulse.git
 cd HashPulse/cli
 pip install -r requirements.txt
 ```
 
-### 2. Usage Examples
+### 3. Usage Examples
 
 * **Secure Hidden Prompt (Recommended)**:
   ```bash
