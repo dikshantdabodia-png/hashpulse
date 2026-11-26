@@ -1,6 +1,8 @@
 # ⚡ HASHPULSE
 ### Password Security & Vulnerability Analyzer (Web + CLI)
 
+**[🌐 Launch Live Web App](https://dikshantdabodia-png.github.io/hashpulse/)**
+
 A dual-interface, zero-knowledge password security audit platform engineered for both web browsers (hosted directly on **GitHub Pages via `/docs`**) and terminal environments (**Kali Linux / Dev CLI**).
 
 HashPulse goes beyond basic character rules by executing a **multi-tier attack audit**:
